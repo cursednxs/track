@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>LifeSync AI — Harmonize Your Digital Life</title>
+  <meta name="description" content="LifeSync AI is an integrated AI assistant that intelligently balances your routine, wealth trackers, and social connections.">
+  <meta name="theme-color" content="#0f0f1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Welcome / Auth Screen -->
+    <div id="welcome" class="screen active"></div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard" class="screen"></div>
+
+    <!-- Daily Routine Screen -->
+    <div id="routine" class="screen"></div>
+
+    <!-- Expense Tracker Screen -->
+    <div id="expense" class="screen"></div>
+
+    <!-- AI Assistant Screen -->
+    <div id="ai-assistant" class="screen"></div>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav" class="bottom-nav" style="display:none;"></nav>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Show/hide bottom nav based on screen
+    const originalNav = App.navigateTo.bind(App);
+    App.navigateTo = function(screenId) {
+      originalNav(screenId);
+      const nav = document.getElementById('bottom-nav');
+      nav.style.display = screenId === 'welcome' ? 'none' : 'flex';
+    };
+  </script>
+</body>
+</html>
